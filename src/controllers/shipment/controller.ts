@@ -1,22 +1,18 @@
 import { Request, Response } from 'express';
 
 import { responseMessages } from '@constants';
-import { IPart, IPartBrand, IShipment } from '@interfaces';
+import { IShipment } from '@interfaces';
 import {
   IServerResponse,
   IServerResponseWithData,
   successResponseHandler,
 } from '@responses';
-import { productService, shipmentService } from '@services';
+import { shipmentService } from '@services';
 import { validate } from '@utils';
-import {
-  createPartBrandSchema,
-  createPartSchema,
-  createShipmentSchema,
-} from '@validation';
+import { createShipmentSchema } from '@validation';
 
 const getShipments = async (
-  req: Request,
+  _req: Request,
   res: Response<IServerResponseWithData<IShipment[]>>,
 ) => {
   const shipments = await shipmentService.getShipments();

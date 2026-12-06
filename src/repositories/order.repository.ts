@@ -1,5 +1,5 @@
-import { ICar, IOrder, IPart, IShipment } from '@interfaces';
-import { carModel, orderModel, partModel } from '@models';
+import { IOrder } from '@interfaces';
+import { orderModel } from '@models';
 
 const getById = (id: string) => orderModel.findById(id);
 

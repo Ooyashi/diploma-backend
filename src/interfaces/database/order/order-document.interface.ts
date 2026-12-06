@@ -1,6 +1,7 @@
 import { Document } from 'mongoose';
 
 import { IOrder, IPartDocument } from '@interfaces';
+
 import { IUserDocument } from '../user';
 
 export interface IOrderBaseDocument extends Omit<IOrder, 'id'>, Document {}

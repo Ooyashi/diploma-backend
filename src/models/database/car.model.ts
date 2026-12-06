@@ -3,6 +3,8 @@ import mongoose_paginate from 'mongoose-paginate-v2';
 
 import { ICarDocument, ICarModel } from '@interfaces';
 
+import { toJSONOptions, toObjectOptions } from './serialization';
+
 export const carSchema = new Schema<ICarDocument, ICarModel>(
   {
     carBrand: { type: String, required: true },
@@ -13,22 +15,8 @@ export const carSchema = new Schema<ICarDocument, ICarModel>(
   { versionKey: false },
 );
 
-carSchema.set('toJSON', {
-  virtuals: true,
-  versionKey: false,
-  transform(_doc: any, ret: any) {
-    delete ret._id;
-  },
-});
-
-carSchema.set('toObject', {
-  virtuals: true,
-  versionKey: false,
-  transform(_doc: any, ret: any) {
-    ret.id = ret._id;
-    delete ret._id;
-  },
-});
+carSchema.set('toJSON', toJSONOptions);
+carSchema.set('toObject', toObjectOptions);
 
 carSchema.plugin(mongoose_paginate);
 

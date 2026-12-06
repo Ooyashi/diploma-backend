@@ -3,6 +3,8 @@ import mongoose_paginate from 'mongoose-paginate-v2';
 
 import { IPartDocument, IPartModel } from '@interfaces';
 
+import { toJSONOptions, toObjectOptions } from './serialization';
+
 export const partSchema = new Schema<IPartDocument, IPartModel>(
   {
     partName: { type: String, required: true },
@@ -15,22 +17,8 @@ export const partSchema = new Schema<IPartDocument, IPartModel>(
   { versionKey: false },
 );
 
-partSchema.set('toJSON', {
-  virtuals: true,
-  versionKey: false,
-  transform(_doc: any, ret: any) {
-    delete ret._id;
-  },
-});
-
-partSchema.set('toObject', {
-  virtuals: true,
-  versionKey: false,
-  transform(_doc: any, ret: any) {
-    ret.id = ret._id;
-    delete ret._id;
-  },
-});
+partSchema.set('toJSON', toJSONOptions);
+partSchema.set('toObject', toObjectOptions);
 
 partSchema.plugin(mongoose_paginate);
 

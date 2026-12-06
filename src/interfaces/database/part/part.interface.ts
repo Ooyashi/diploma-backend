@@ -1,7 +1,6 @@
 import { Types } from 'mongoose';
 
 import { ICarDocument } from '../car/car-document.interface';
-import ICar from '../car/car.interface';
 
 export default interface IPart {
   id: string;

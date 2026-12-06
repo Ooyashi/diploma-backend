@@ -5,7 +5,6 @@ import { errorMessages, validationMessages } from '@constants';
 import { IUser } from '@interfaces';
 import { ClientError } from '@models';
 import { userRepository } from '@repositories';
-import { userService } from '@services';
 import {
   createJwtToken,
   env,
@@ -66,6 +65,7 @@ const register = async (role: UserRole, user: IUser) => {
     if (isDuplicateMongoError(error)) {
       return new ClientError(errorMessages.entityAlreadyExist);
     }
+
     return error;
   }
 };
@@ -76,9 +76,12 @@ const getUser = async (token: string) => {
     throw new ClientError(validationMessages.invalidAuthorizationToken);
   }
 
-  const user = await userRepository.getById(authData.id).exec();
+  const user = await userRepository
+    .getById(authData.id)
+    .select('-password')
+    .exec();
 
-  return user?.toObject<IUser>();
+  return user?.toObject<Omit<IUser, 'password'>>();
 };
 
 export default {

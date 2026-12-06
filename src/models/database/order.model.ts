@@ -3,6 +3,8 @@ import mongoose_paginate from 'mongoose-paginate-v2';
 
 import { IOrderDocument, IOrderModel } from '@interfaces';
 
+import { toJSONOptions, toObjectOptions } from './serialization';
+
 export const orderSchema = new Schema<IOrderDocument, IOrderModel>(
   {
     parts: { type: Array(Schema.Types.ObjectId), ref: 'Part', required: true },
@@ -12,22 +14,8 @@ export const orderSchema = new Schema<IOrderDocument, IOrderModel>(
   { versionKey: false },
 );
 
-orderSchema.set('toJSON', {
-  virtuals: true,
-  versionKey: false,
-  transform(_doc: any, ret: any) {
-    delete ret._id;
-  },
-});
-
-orderSchema.set('toObject', {
-  virtuals: true,
-  versionKey: false,
-  transform(_doc: any, ret: any) {
-    ret.id = ret._id;
-    delete ret._id;
-  },
-});
+orderSchema.set('toJSON', toJSONOptions);
+orderSchema.set('toObject', toObjectOptions);
 
 orderSchema.plugin(mongoose_paginate);
 

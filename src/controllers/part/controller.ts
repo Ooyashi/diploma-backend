@@ -19,9 +19,12 @@ const getParts = async (
   res.json(successResponseHandler.getSuccessResponseWithData(parts));
 };
 
-const getPartsByVinCode = async (req: Request, res: Response) => {
-  const test = await productService.vinCodeSearch(req.body.vinCode);
-  res.json(test);
+const getPartsByVinCode = async (
+  req: Request<{}, {}, { vinCode: string }>,
+  res: Response,
+) => {
+  const parts = await productService.vinCodeSearch(req.body.vinCode);
+  res.json(parts);
 };
 
 const createPart = async (

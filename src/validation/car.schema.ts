@@ -1,6 +1,6 @@
-import { array, date, number, object, string } from 'joi';
+import { number, object, string } from 'joi';
 
-import { ICar, IOrder, IPart, IPartBrand, IShipment } from '@interfaces';
+import { ICar } from '@interfaces';
 
 export const createCarSchema = object<ICar>({
   carBrand: string().required(),

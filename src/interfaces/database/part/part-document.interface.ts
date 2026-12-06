@@ -1,6 +1,7 @@
 import { Document } from 'mongoose';
 
-import { IPart, IPartBrand } from '@interfaces';
+import { IPart } from '@interfaces';
+
 import { ICarDocument } from '../car';
 
 export interface IPartBaseDocument extends Omit<IPart, 'id'>, Document {}

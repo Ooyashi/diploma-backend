@@ -19,14 +19,11 @@ const registerClient = async (
 
 const login = async (req: Request<{}, {}, ILoginData>, res: Response) => {
   validate(loginUserSchema, req.body);
-  console.log(req.body);
 
   const tokens = await authorizationService.login(
     req.body.email,
     req.body.password,
   );
-
-  console.log(tokens);
 
   res.json(tokens);
 };

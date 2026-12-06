@@ -1,25 +1,18 @@
 import { Request, Response } from 'express';
-import carService from 'services/car.service';
-import orderService from 'services/order.service';
 
 import { responseMessages } from '@constants';
-import { ICar, IOrder, IPart } from '@interfaces';
-import { orderRepository } from '@repositories';
+import { IOrder } from '@interfaces';
 import {
   IServerResponse,
   IServerResponseWithData,
   successResponseHandler,
 } from '@responses';
-import { productService } from '@services';
+import { orderService } from '@services';
 import { validate } from '@utils';
-import {
-  createCarSchema,
-  createOrderSchema,
-  createPartSchema,
-} from '@validation';
+import { createOrderSchema } from '@validation';
 
 const getOrders = async (
-  req: Request,
+  _req: Request,
   res: Response<IServerResponseWithData<IOrder[]>>,
 ) => {
   const orders = await orderService.getOrders();

@@ -1,5 +1,5 @@
-import { ICar, IShipment } from '@interfaces';
-import { carRepository, shipmentRepository } from '@repositories';
+import { IShipment } from '@interfaces';
+import { shipmentRepository } from '@repositories';
 
 const getShipments = async () => {
   const shipments = await shipmentRepository.getShipments().exec();
